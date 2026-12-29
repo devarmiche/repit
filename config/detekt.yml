@@ -1,3 +1,8 @@
+complexity:
+  LongParameterList:
+    # Composables take their optional modifier as a default parameter, as Compose recommends.
+    ignoreDefaultParameters: true
+
 naming:
   FunctionNaming:
     # Composable functions are named like types, as Compose requires.
@@ -7,3 +12,6 @@ style:
   MagicNumber:
     # Colors and preview sizes are design values that already have a property name.
     ignorePropertyDeclaration: true
+  UnusedPrivateMember:
+    # Previews are only called by the Android Studio tooling.
+    ignoreAnnotated: ['Preview']

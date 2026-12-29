@@ -1,4 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Timer</string>
+
+    <!-- Time without any unit. Digits follow the system language. -->
+    <string name="clock_seconds" translatable="false">%1$d</string>
+    <string name="clock_minutes" translatable="false">%1$d:%2$02d</string>
+    <string name="clock_hours" translatable="false">%1$d:%2$02d:%3$02d</string>
+    <!-- Duration below one minute. "s" is the symbol of the second. -->
+    <string name="duration_seconds">%1$d s</string>
+
+    <!-- Noun: the effort part of an interval workout, as opposed to rest. Not a job. -->
+    <string name="work">Work</string>
+    <!-- Noun: the recovery part between two efforts. Does not mean "remainder". -->
+    <string name="rest">Rest</string>
+    <!-- Noun: how many times the effort is repeated. -->
+    <string name="rounds">Rounds</string>
+    <!-- %1$s is the duration of the whole workout, such as "7:40". -->
+    <string name="total">Total %1$s</string>
+    <!-- Button: begins the workout. -->
+    <string name="start">Start</string>
+
+    <!-- Accessibility labels of the minus and plus buttons. "Work" and "rest" are durations. -->
+    <string name="decrease_work">Decrease work</string>
+    <string name="increase_work">Increase work</string>
+    <string name="decrease_rest">Decrease rest</string>
+    <string name="increase_rest">Increase rest</string>
+    <string name="decrease_rounds">Decrease rounds</string>
+    <string name="increase_rounds">Increase rounds</string>
+
+    <!-- Titles of the keyboard entry dialog, also read by TalkBack as the action of the value. -->
+    <string name="edit_work">Edit work</string>
+    <string name="edit_rest">Edit rest</string>
+    <string name="edit_rounds">Edit rounds</string>
+    <!-- Labels of the text fields in the entry dialog. -->
+    <string name="minutes">Minutes</string>
+    <string name="seconds">Seconds</string>
+    <!-- Buttons of the entry dialog. -->
+    <string name="confirm">OK</string>
+    <string name="cancel">Cancel</string>
 </resources>
