@@ -5,7 +5,6 @@ package fr.armand.repit
 private const val MILLIS_PER_SECOND = 1_000L
 private const val PREPARATION_SECONDS = 5
 private const val COUNTDOWN_BEEPS = 3
-private const val MAX_PHASE_SEGMENTS = 20
 
 enum class PhaseType { PREPARATION, WORK, REST }
 
@@ -35,20 +34,20 @@ data class WorkoutState(
 
     val rounds: Int get() = phases.last().round
 
-    /** The parts of a progress bar: one per phase or, when they are too many, one per round. */
-    val segments: List<Phase>
-        get() =
-            if (phases.size <= MAX_PHASE_SEGMENTS) {
-                phases
-            } else {
-                phases
-                    .groupBy { if (it.type == PhaseType.PREPARATION) 0 else it.round }
-                    .map { (_, round) -> round.first().copy(durationMillis = round.sumOf { it.durationMillis }) }
-            }
+    /** The parts of a progress bar: one per phase or, above [maxPhases], one per round. No preparation. */
+    fun segments(maxPhases: Int): List<Phase> {
+        val countedPhases = phases.filter { it.type != PhaseType.PREPARATION }
+        return if (countedPhases.size <= maxPhases) {
+            countedPhases
+        } else {
+            countedPhases
+                .groupBy { it.round }
+                .map { (_, round) -> round.first().copy(durationMillis = round.sumOf { it.durationMillis }) }
+        }
+    }
 
-    /** Time spent in the workout, preparation included and pauses excluded. */
-    fun elapsedMillis(now: Long): Long =
-        phases.take(phaseIndex + 1).sumOf { it.durationMillis } - phaseRemainingMillis(now)
+    /** Time spent in the workout, preparation and pauses excluded. */
+    fun elapsedMillis(now: Long): Long = segments(phases.size).sumOf { it.durationMillis } - totalRemainingMillis(now)
 
     fun phaseRemainingMillis(now: Long): Long = (phaseDeadline - (pausedAt ?: now)).coerceAtLeast(0)
 

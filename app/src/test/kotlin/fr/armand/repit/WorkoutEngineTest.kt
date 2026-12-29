@@ -398,31 +398,30 @@ class WorkoutEngineTest {
     }
 
     @Test
-    fun `a bar of up to 20 phases has one segment per phase`() {
-        start(workSeconds = 20, restSeconds = 10, rounds = 10)
+    fun `a bar has one segment per phase without the preparation`() {
+        start(workSeconds = 20, restSeconds = 10, rounds = 8)
 
-        assertEquals(state.phases, state.segments)
+        assertEquals(state.phases.drop(1), state.segments(maxPhases = 15))
     }
 
     @Test
-    fun `a bar of more than 20 phases has one segment per round`() {
-        start(workSeconds = 20, restSeconds = 10, rounds = 11)
+    fun `a bar with too many phases has one segment per round`() {
+        start(workSeconds = 20, restSeconds = 10, rounds = 9)
 
         val expectedSegments =
-            listOf(Phase(PhaseType.PREPARATION, round = 1, durationMillis = 5_000)) +
-                (1..10).map { Phase(PhaseType.WORK, it, durationMillis = 30_000) } +
-                Phase(PhaseType.WORK, round = 11, durationMillis = 20_000)
-        assertEquals(expectedSegments, state.segments)
+            (1..8).map { Phase(PhaseType.WORK, it, durationMillis = 30_000) } +
+                Phase(PhaseType.WORK, round = 9, durationMillis = 20_000)
+        assertEquals(expectedSegments, state.segments(maxPhases = 15))
     }
 
     @Test
-    fun `the elapsed time includes the preparation and excludes pauses`() {
+    fun `the elapsed time excludes the preparation and pauses`() {
         start(workSeconds = 20, restSeconds = 10, rounds = 2)
         wakeUpAt(27_000)
         engine.pause()
 
         clock.now += 60_000
 
-        assertEquals(27_000, state.elapsedMillis(clock.now))
+        assertEquals(22_000, state.elapsedMillis(clock.now))
     }
 }

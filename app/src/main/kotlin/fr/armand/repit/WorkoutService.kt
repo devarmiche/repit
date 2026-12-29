@@ -32,6 +32,9 @@ private const val EXTRA_ROUNDS = "rounds"
 private const val FINISH_SIGNAL_MARGIN_MILLIS = 300L
 private const val WAKE_LOCK_MARGIN_MILLIS = 60_000L
 
+// The system animates the countdown: only the progress bar needs these updates.
+private const val NOTIFICATION_REFRESH_MILLIS = 5_000L
+
 enum class WorkoutAction { START, PAUSE, RESUME, STOP }
 
 class WorkoutService : Service() {
@@ -46,6 +49,8 @@ class WorkoutService : Service() {
             .apply { setReferenceCounted(false) }
     }
     private var eventLoop: Job? = null
+    private var notifiedState: WorkoutState? = null
+    private var nextNotificationTime = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -81,7 +86,7 @@ class WorkoutService : Service() {
     private suspend fun playWorkout() {
         while (true) {
             val state = engine.state?.takeIf { it.isRunning } ?: break
-            delay(state.nextEventTime - clock.elapsedRealtime())
+            delay(minOf(state.nextEventTime, nextNotificationTime) - clock.elapsedRealtime())
             engine.advance()
             publishState()
         }
@@ -96,10 +101,20 @@ class WorkoutService : Service() {
         if (state.isRunning) {
             wakeLock.acquire(state.phaseRemainingMillis(clock.elapsedRealtime()) + WAKE_LOCK_MARGIN_MILLIS)
         }
+        updateNotification(state)
+    }
+
+    private fun updateNotification(state: WorkoutState) {
+        val now = clock.elapsedRealtime()
+        // A countdown beep changes the state but nothing in the notification.
+        val visibleState = state.copy(countdownBeepsLeft = 0)
+        if (visibleState == notifiedState && now < nextNotificationTime) return
+        notifiedState = visibleState
+        nextNotificationTime = now + NOTIFICATION_REFRESH_MILLIS
         ServiceCompat.startForeground(
             this,
             WorkoutNotifier.NOTIFICATION_ID,
-            notifier.build(state),
+            notifier.build(state, now),
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
             } else {

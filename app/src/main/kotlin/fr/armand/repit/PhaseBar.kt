@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 private const val REMAINING_PHASE_ALPHA = 0.3f
+private const val MAX_PHASE_SEGMENTS = 20
 
 // With many segments, the gaps still take at most a quarter of the bar.
 private const val SEGMENTS_PER_GAP = 4
@@ -26,7 +27,7 @@ fun PhaseBar(
     state: WorkoutState,
     now: Long,
 ) {
-    val segments = remember(state.phases) { state.segments }
+    val segments = remember(state.phases) { state.segments(MAX_PHASE_SEGMENTS) }
     BoxWithConstraints {
         val gap = minOf(4.dp, maxWidth / (segments.size * SEGMENTS_PER_GAP))
         Row(Modifier.fillMaxWidth().height(12.dp), Arrangement.spacedBy(gap)) {

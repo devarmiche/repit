@@ -59,6 +59,14 @@
     <!-- Button shown at the end: returns to the first screen, where the workout is set up. -->
     <string name="back_to_setup">Back to setup</string>
 
+    <!-- Notification text: what follows the current phase. %1$s is a duration, such as "10 s" or "1:30". -->
+    <string name="next_work">Next: work %1$s</string>
+    <string name="next_rest">Next: rest %1$s</string>
+    <!-- Notification text during the last effort: the workout is over after it. -->
+    <string name="next_done">Next: done</string>
+    <!-- State shown in the status bar during a pause. Very short: about 7 characters are visible. -->
+    <string name="paused">Paused</string>
+
     <!-- Name of the notification channel in the system settings. -->
     <string name="notification_channel">Current workout</string>
 </resources>

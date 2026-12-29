@@ -19,3 +19,9 @@ fun Resources.workoutTitle(state: WorkoutState): String =
             }
         }
     }
+
+fun Resources.nextPhaseText(state: WorkoutState): String {
+    val nextPhase = state.nextPhase ?: return getString(R.string.next_done)
+    val duration = formatDuration(nextPhase.durationMillis.toDisplayedSeconds())
+    return getString(if (nextPhase.type == PhaseType.REST) R.string.next_rest else R.string.next_work, duration)
+}

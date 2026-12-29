@@ -6,14 +6,23 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.StringRes
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationCompat.ProgressStyle
 import androidx.core.app.NotificationManagerCompat
 
 private const val CHANNEL_ID = "workout"
+private const val MILLIS_PER_SECOND = 1_000
 
+// Above ten segments, Android 17 merges them all into a single plain bar.
+private const val MAX_PHASE_SEGMENTS = 10
+
+/** Builds a notification that Android can promote to a Live Update. */
 class WorkoutNotifier(
     private val context: Context,
+    private val currentTimeMillis: () -> Long = System::currentTimeMillis,
 ) {
     init {
         NotificationManagerCompat.from(context).createNotificationChannel(
@@ -24,21 +33,71 @@ class WorkoutNotifier(
         )
     }
 
-    fun build(state: WorkoutState): Notification =
-        NotificationCompat
-            .Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.resources.workoutTitle(state))
-            .setContentIntent(
-                PendingIntent.getActivity(
-                    context,
-                    0,
-                    Intent(context, MainActivity::class.java),
-                    PendingIntent.FLAG_IMMUTABLE,
-                ),
-            ).setOngoing(true)
-            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .build()
+    fun build(
+        state: WorkoutState,
+        now: Long,
+    ): Notification {
+        val openWorkout =
+            PendingIntent.getActivity(
+                context,
+                0,
+                Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+        val builder =
+            NotificationCompat
+                .Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(context.resources.workoutTitle(state))
+                .setContentIntent(openWorkout)
+                .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setRequestPromotedOngoing(true)
+                .setShowWhen(state.isRunning)
+                .setStyle(progressStyle(state, now))
+        if (state.isRunning) {
+            builder
+                .setWhen(currentTimeMillis() + state.phaseRemainingMillis(now))
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
+        }
+        if (state.isPaused) builder.setShortCriticalText(context.getString(R.string.paused))
+        if (!state.isFinished) {
+            builder.setContentText(context.resources.nextPhaseText(state))
+            if (state.isPaused) {
+                builder.addAction(R.string.resume, WorkoutAction.RESUME)
+            } else {
+                builder.addAction(R.string.pause, WorkoutAction.PAUSE)
+            }
+            builder.addAction(R.string.stop, WorkoutAction.STOP)
+        }
+        return builder.build()
+    }
+
+    private fun progressStyle(
+        state: WorkoutState,
+        now: Long,
+    ): ProgressStyle =
+        ProgressStyle()
+            .setProgressSegments(state.segments(MAX_PHASE_SEGMENTS).map { it.toProgressSegment() })
+            .setProgress((state.elapsedMillis(now) / MILLIS_PER_SECOND).toInt())
+
+    private fun Phase.toProgressSegment(): ProgressStyle.Segment =
+        ProgressStyle.Segment((durationMillis / MILLIS_PER_SECOND).toInt()).setColor(
+            (if (type == PhaseType.REST) RestColors else WorkColors).container.toArgb(),
+        )
+
+    private fun NotificationCompat.Builder.addAction(
+        @StringRes label: Int,
+        action: WorkoutAction,
+    ) {
+        val intent =
+            PendingIntent.getService(context, 0, WorkoutService.intent(context, action), PendingIntent.FLAG_IMMUTABLE)
+        addAction(0, context.getString(label), intent)
+    }
 
     companion object {
         const val NOTIFICATION_ID = 1
