@@ -1,0 +1,64 @@
+package fr.armand.timer
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
+
+private val LightColorScheme =
+    lightColorScheme(
+        primary = Color(0xFF1A1C16),
+        onPrimary = Color(0xFFF8FAF1),
+        background = Color(0xFFF8FAF1),
+        onBackground = Color(0xFF1A1C16),
+        surface = Color(0xFFECEFE3),
+        onSurface = Color(0xFF1A1C16),
+        surfaceContainerHigh = Color(0xFFECEFE3),
+        onSurfaceVariant = Color(0xFF45483C),
+    )
+
+// Roboto Flex digits all share one advance width by default, so times need no "tnum" feature.
+private val RobotoFlex =
+    FontFamily(
+        listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.Bold).map { weight ->
+            Font(
+                resId = R.font.roboto_flex,
+                weight = weight,
+                variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
+            )
+        },
+    )
+
+private fun TextStyle.withRobotoFlex() = copy(fontFamily = RobotoFlex)
+
+private val TimerTypography =
+    Typography().run {
+        copy(
+            displayLarge = displayLarge.withRobotoFlex(),
+            displayMedium = displayMedium.withRobotoFlex(),
+            displaySmall = displaySmall.withRobotoFlex(),
+            headlineLarge = headlineLarge.withRobotoFlex(),
+            headlineMedium = headlineMedium.withRobotoFlex(),
+            headlineSmall = headlineSmall.withRobotoFlex(),
+            titleLarge = titleLarge.withRobotoFlex(),
+            titleMedium = titleMedium.withRobotoFlex(),
+            titleSmall = titleSmall.withRobotoFlex(),
+            bodyLarge = bodyLarge.withRobotoFlex(),
+            bodyMedium = bodyMedium.withRobotoFlex(),
+            bodySmall = bodySmall.withRobotoFlex(),
+            labelLarge = labelLarge.withRobotoFlex(),
+            labelMedium = labelMedium.withRobotoFlex(),
+            labelSmall = labelSmall.withRobotoFlex(),
+        )
+    }
+
+@Composable
+fun TimerTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = LightColorScheme, typography = TimerTypography, content = content)
+}

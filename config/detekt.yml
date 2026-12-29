@@ -1,0 +1,9 @@
+naming:
+  FunctionNaming:
+    # Composable functions are named like types, as Compose requires.
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    # Colors and preview sizes are design values that already have a property name.
+    ignorePropertyDeclaration: true
