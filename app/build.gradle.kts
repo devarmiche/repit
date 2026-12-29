@@ -1,3 +1,5 @@
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -65,6 +67,25 @@ detekt {
     config.setFrom(rootProject.file("config/detekt.yml"))
 }
 
+kover {
+    reports {
+        filters {
+            includes {
+                classes(
+                    "fr.armand.timer.WorkoutEngine",
+                    "fr.armand.timer.WorkoutState",
+                    "fr.armand.timer.WorkoutSettings",
+                )
+            }
+        }
+        verify {
+            rule("Engine branch coverage") {
+                minBound(95, CoverageUnit.BRANCH)
+            }
+        }
+    }
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
@@ -73,4 +94,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    testImplementation(libs.junit)
 }
