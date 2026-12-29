@@ -1,53 +1,59 @@
 # Repit
 
-Repit is an Android interval timer. It alternates work and rest for a chosen number of rounds, and does nothing else.
+A simple interval timer for your workouts. Choose how long you work, how long you rest and how many rounds you do, then press Start.
 
-- Three settings: work, rest, rounds. The last ones are remembered.
-- Skip to the previous or next phase during a workout.
-- Exact with the screen off, with sounds and vibrations at each phase change.
-- Readable from two metres away.
-- Live Update in the status bar and on the lock screen from Android 16 QPR1.
-- No internet permission, no account, no telemetry.
+| Set up | Work | Rest | Your colors, light or dark |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/setup.png" width="200" alt="Setup screen: work 40 s, rest 20 s, 8 rounds, total 7:40"> | <img src="docs/screenshots/work.png" width="200" alt="Work phase: 38 seconds left, round 1 of 8"> | <img src="docs/screenshots/rest.png" width="200" alt="Rest phase: 18 seconds left, round 1 of 8"> | <img src="docs/screenshots/work-dark.png" width="200" alt="Work phase with an orange wallpaper and the dark theme"> |
 
-## Requirements
+## What it does
 
-- Android 8.0 (API 26) or later to run the application.
-- JDK 21 and the Android SDK with platform 37.2 to build it. Set `ANDROID_HOME`, or `sdk.dir` in `local.properties`.
+- **Made to be read from afar.** The time fills the screen, and the whole screen changes color between work and rest.
+- **You can put the phone down.** Short beeps count down the last three seconds, and a long beep with a vibration marks each change. The workout continues when the screen is off.
+- **Your music keeps playing.** It only gets quieter during a beep.
+- **It looks like your phone.** The colors come from your wallpaper on Android 12 and later, and follow the light or dark theme.
+- **It respects you.** No ads, no account, no tracking, and no access to the internet.
 
-## Build
+## How to use it
+
+1. Set **Work**, **Rest** and **Rounds** with the minus and plus buttons. Hold a button to go faster, or tap a value to type it.
+2. Press **Start**. You have five seconds to get ready.
+3. During the workout, you can pause, stop, or skip to the previous or next phase with the arrows.
+
+Repit remembers your last settings.
+
+You can also follow and control the workout from the notification and the lock screen. On recent versions of Android, the time left appears in the status bar too.
+
+<img src="docs/screenshots/notification.png" width="450" alt="Notification: rest 1 of 8, next work 40 s, with the Pause and Stop buttons">
+
+## Install
+
+Repit needs Android 8.0 or later. There is no download yet: for now, you have to build it yourself, as explained below.
+
+## For developers
+
+You need JDK 21 and the Android SDK with platform 37.2. Set `ANDROID_HOME`, or `sdk.dir` in `local.properties`. On Windows, use `.\gradlew.bat`.
 
 ```
-./gradlew assembleDebug
-./gradlew assembleRelease
+./gradlew installDebug
 ```
 
-The release APK is unsigned: the repository contains no signing key. On Windows, use `.\gradlew.bat`.
-
-## Tests
-
-The control command runs on every push and pull request:
+This installs the application on the connected phone. Run all the checks before each commit, as the continuous integration does:
 
 ```
 ./gradlew spotlessCheck detekt lint test koverVerify assembleDebug assembleRelease
 ```
 
-With a device or an emulator connected, run the interface tests:
+With an emulator connected, `./gradlew connectedDebugAndroidTest` runs the interface tests. The debug build logs the delay of each phase: read it with `adb logcat -s Repit`.
 
-```
-./gradlew connectedDebugAndroidTest
-```
+The code is one Kotlin and Jetpack Compose module:
 
-To measure the accuracy of a workout, read the timestamps of the debug build with `adb logcat -s Repit`.
+- `WorkoutEngine` computes everything from the deadline of the current phase, so it never drifts.
+- `WorkoutService` is the foreground service that runs the engine and publishes its state.
+- `WorkoutNotifier` and `AndroidSignalPlayer` produce the notification and the sounds.
+- `MainActivity` shows `SetupScreen` or `WorkoutScreen`.
 
-## Architecture
-
-One Gradle module, Kotlin and Jetpack Compose. State flows down, actions go up.
-
-- `WorkoutEngine` is pure Kotlin. It computes everything from the deadline of the current phase, so it never drifts.
-- `WorkoutService` is a foreground service that owns the engine, wakes it up on time, and publishes its state.
-- `WorkoutNotifier` turns a state into a notification, and `AndroidSignalPlayer` generates the sounds.
-- `MainActivity` shows `SetupScreen`, or `WorkoutScreen` while a workout exists.
-- `SettingsRepository` stores the last settings with DataStore.
+The full specification is in [consignes-timer.md](consignes-timer.md), in French.
 
 ## License
 
