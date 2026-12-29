@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -106,7 +108,7 @@ private fun TextFieldValue.toNumber(): Int = text.toIntOrNull() ?: 0
 @Preview
 @Composable
 private fun ValueEntryDialogPreview() {
-    TimerTheme {
+    RepitTheme {
         ValueEntryDialog(title = "Edit work", initialValue = 90, isDuration = true, onConfirm = {}, onDismiss = {})
     }
 }

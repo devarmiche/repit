@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -37,7 +39,7 @@ private val RobotoFlex =
 
 private fun TextStyle.withRobotoFlex() = copy(fontFamily = RobotoFlex)
 
-private val TimerTypography =
+private val RepitTypography =
     Typography().run {
         copy(
             displayLarge = displayLarge.withRobotoFlex(),
@@ -59,6 +61,6 @@ private val TimerTypography =
     }
 
 @Composable
-fun TimerTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = LightColorScheme, typography = TimerTypography, content = content)
+fun RepitTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = LightColorScheme, typography = RepitTypography, content = content)
 }

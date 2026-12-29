@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 
 plugins {
@@ -8,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "fr.armand.timer"
+    namespace = "fr.armand.repit"
     compileSdk {
         version =
             release(37) {
@@ -17,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "fr.armand.timer"
+        applicationId = "fr.armand.repit"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -77,9 +79,9 @@ kover {
         filters {
             includes {
                 classes(
-                    "fr.armand.timer.WorkoutEngine",
-                    "fr.armand.timer.WorkoutState",
-                    "fr.armand.timer.WorkoutSettings",
+                    "fr.armand.repit.WorkoutEngine",
+                    "fr.armand.repit.WorkoutState",
+                    "fr.armand.repit.WorkoutSettings",
                 )
             }
         }

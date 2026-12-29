@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 complexity:
   LongParameterList:
     # Composables take their optional modifier as a default parameter, as Compose recommends.

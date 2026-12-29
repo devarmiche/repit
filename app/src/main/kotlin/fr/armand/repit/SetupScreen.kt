@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -310,5 +312,5 @@ private fun StepButton(
 @Preview
 @Composable
 private fun SetupScreenPreview() {
-    TimerTheme { SetupScreen(settings = WorkoutSettings(), onSettingsChange = {}, onStart = {}) }
+    RepitTheme { SetupScreen(settings = WorkoutSettings(), onSettingsChange = {}, onStart = {}) }
 }

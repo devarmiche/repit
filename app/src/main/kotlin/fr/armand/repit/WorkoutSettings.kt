@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 private const val MAX_PHASE_SECONDS = 60 * 60
 

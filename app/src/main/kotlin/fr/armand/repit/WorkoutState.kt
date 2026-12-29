@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 private const val MILLIS_PER_SECOND = 1_000L
 private const val PREPARATION_SECONDS = 5

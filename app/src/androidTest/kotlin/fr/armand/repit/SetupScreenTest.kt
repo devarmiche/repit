@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +29,7 @@ class SetupScreenTest {
     private fun showSetup(initialSettings: WorkoutSettings = WorkoutSettings()) {
         settings = initialSettings
         composeRule.setContent {
-            TimerTheme { SetupScreen(settings = settings, onSettingsChange = { settings = it }, onStart = {}) }
+            RepitTheme { SetupScreen(settings = settings, onSettingsChange = { settings = it }, onStart = {}) }
         }
     }
 

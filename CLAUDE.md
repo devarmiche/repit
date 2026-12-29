@@ -1,6 +1,6 @@
-# Timer
+# Repit
 
-Native Android interval timer: work, rest, rounds. Package `fr.armand.timer`, single Gradle module.
+Native Android interval timer: work, rest, rounds. Package `fr.armand.repit`, single Gradle module.
 The full specification is [consignes-timer.md](consignes-timer.md) (in French). Read it before changing behaviour; it wins over this file.
 
 ## Commands
@@ -10,7 +10,7 @@ PowerShell uses `.\gradlew.bat`, POSIX shells use `./gradlew`.
 - Control command, must pass before every commit:
   `./gradlew spotlessCheck detekt lint test koverVerify assembleDebug assembleRelease`
 - Format: `./gradlew spotlessApply`
-- One test class: `./gradlew testDebugUnitTest --tests "fr.armand.timer.WorkoutEngineTest"`
+- One test class: `./gradlew testDebugUnitTest --tests "fr.armand.repit.WorkoutEngineTest"`
 - Device tests, when a device or emulator is connected: `./gradlew connectedDebugAndroidTest`
 - Live Update promotion check: `adb shell dumpsys notification --noredact`
 
@@ -52,6 +52,8 @@ Screen-off reliability, then legibility at two metres, then Live Update, then so
 
 ## Dependencies and Git
 
+- Repository: https://github.com/devarmiche/repit.git. Every source file starts with `SPDX-License-Identifier: GPL-3.0-or-later`.
+- Every dependency must be free software and compatible with the GPLv3.
 - Stable, exact versions in `gradle/libs.versions.toml`. Justify each new dependency in the commit message.
 - Check recent Android APIs against the official documentation before using them.
 - Small Conventional Commits; each one builds and passes tests. Do not push unless asked.

@@ -1,4 +1,4 @@
-# Timer de sport Android : consignes
+# Repit, timer de sport Android : consignes
 
 ## Objectif
 
@@ -8,8 +8,9 @@
 * Priorités, dans l'ordre : fiabilité écran éteint, lisibilité à deux mètres, Live Update, sobriété.
 * Aucune permission internet, aucun compte, aucune télémétrie.
 * Application en anglais. Traductions ajoutées plus tard.
-* Nom de travail : `Timer`. Package : `fr.armand.timer`.
-* Licence : Apache 2.0.
+* Nom : `Repit`. Package : `fr.armand.repit`. Dépôt : https://github.com/devarmiche/repit.git
+* Licence : GPL-3.0-or-later. Fichier `LICENSE` complet et en-tête `SPDX-License-Identifier: GPL-3.0-or-later` dans chaque fichier source.
+* Toute dépendance doit être libre et compatible avec la GPLv3.
 
 ## Technique
 

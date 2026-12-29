@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
-    <string name="app_name" translatable="false">Timer</string>
+    <string name="app_name" translatable="false">Repit</string>
 
     <!-- Time without any unit. Digits follow the system language. -->
     <string name="clock_seconds" translatable="false">%1$d</string>

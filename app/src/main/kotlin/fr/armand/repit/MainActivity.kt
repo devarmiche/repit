@@ -1,4 +1,6 @@
-package fr.armand.timer
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package fr.armand.repit
 
 import android.content.Context
 import android.os.Bundle
@@ -25,7 +27,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TimerTheme {
+            RepitTheme {
                 val settings by setupViewModel.settings.collectAsStateWithLifecycle()
                 settings?.let {
                     SetupScreen(
