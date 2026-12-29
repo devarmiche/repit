@@ -3,11 +3,13 @@
 package fr.armand.repit
 
 import android.app.Notification
+import android.app.NotificationManager
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationCompat.ProgressStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -100,6 +102,21 @@ class WorkoutNotificationTest {
         assertTrue(NotificationCompat.getOngoing(notification))
         assertTrue(NotificationCompat.isRequestPromotedOngoing(notification))
         assertTrue(notification.hasPromotableCharacteristics())
+    }
+
+    // Android hides the channels of low importance from the lock screen by default.
+    @Test
+    fun `the channel makes no noise but stays visible on the lock screen`() {
+        workout.start()
+
+        val channel =
+            RuntimeEnvironment
+                .getApplication()
+                .getSystemService(NotificationManager::class.java)
+                .getNotificationChannel(notification.channelId)
+        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, channel.importance)
+        assertNull(channel.sound)
+        assertFalse(channel.shouldVibrate())
     }
 
     @Test

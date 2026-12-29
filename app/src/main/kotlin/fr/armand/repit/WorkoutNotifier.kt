@@ -25,10 +25,13 @@ class WorkoutNotifier(
     private val currentTimeMillis: () -> Long = System::currentTimeMillis,
 ) {
     init {
+        // By default, Android hides the channels of low importance from the lock screen.
         NotificationManagerCompat.from(context).createNotificationChannel(
             NotificationChannelCompat
-                .Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_LOW)
+                .Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_DEFAULT)
                 .setName(context.getString(R.string.notification_channel))
+                .setSound(null, null)
+                .setVibrationEnabled(false)
                 .build(),
         )
     }
