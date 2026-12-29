@@ -2,11 +2,13 @@
 
 package fr.armand.repit
 
+import android.content.res.Configuration
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,7 +45,7 @@ import androidx.compose.ui.unit.sp
 
 private const val COLOR_TRANSITION_MILLIS = 300
 private const val SECONDARY_BUTTON_ALPHA = 0.12f
-private const val PAUSE_BUTTON_WEIGHT = 2f
+private const val PAUSE_BUTTON_WEIGHT = 1.5f
 
 private val ScreenPadding = 16.dp
 private val SectionSpacing = 16.dp
@@ -199,7 +201,7 @@ private fun WorkoutButton(
         onClick = onClick,
         modifier = modifier.height(96.dp),
         colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
-        contentPadding = ButtonDefaults.TextButtonContentPadding,
+        contentPadding = PaddingValues(horizontal = 8.dp),
     ) {
         SingleLineText(stringResource(label), maxFontSize = 28.sp, fontWeight = FontWeight.Medium)
     }
@@ -215,7 +217,7 @@ private fun SingleLineText(
     Text(
         text = text,
         modifier = modifier.fillMaxWidth(),
-        autoSize = TextAutoSize.StepBased(maxFontSize = maxFontSize),
+        autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = maxFontSize),
         fontWeight = fontWeight,
         textAlign = TextAlign.Center,
         lineHeight = 1.15.em,
@@ -226,12 +228,14 @@ private fun SingleLineText(
 private val PreviewState = WorkoutState(WorkoutSettings().toPhases(), phaseDeadline = 12_000)
 
 @Preview
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun PreparationPreview() {
     RepitTheme { WorkoutScreen(PreviewState.copy(phaseIndex = 0), now = 8_000, onAction = {}, onDismiss = {}) }
 }
 
 @Preview
+@Preview(widthDp = 800, heightDp = 360)
 @Composable
 private fun WorkPreview() {
     RepitTheme { WorkoutScreen(PreviewState.copy(phaseIndex = 5), now = 0, onAction = {}, onDismiss = {}) }

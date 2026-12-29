@@ -2,6 +2,7 @@
 
 package fr.armand.repit
 
+import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
@@ -311,6 +312,8 @@ private fun StepButton(
 }
 
 @Preview
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(widthDp = 800, heightDp = 360)
 @Composable
 private fun SetupScreenPreview() {
     RepitTheme { SetupScreen(settings = WorkoutSettings(), onSettingsChange = {}, onStart = {}) }
