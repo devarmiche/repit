@@ -98,6 +98,47 @@ class WorkoutScreenTest {
     }
 
     @Test
+    fun stopAsksForAConfirmation() {
+        show(workState)
+
+        composeRule.onNodeWithText("Stop").performClick()
+
+        composeRule.onNodeWithText("Stop the workout?").assertIsDisplayed()
+        assertEquals(emptyList<WorkoutAction>(), actions)
+    }
+
+    @Test
+    fun aConfirmedStopIsSent() {
+        show(workState)
+        composeRule.onNodeWithText("Stop").performClick()
+
+        composeRule.onNodeWithText("Stop workout").performClick()
+
+        assertEquals(listOf(WorkoutAction.STOP), actions)
+    }
+
+    @Test
+    fun aDeclinedStopKeepsTheWorkout() {
+        show(workState)
+        composeRule.onNodeWithText("Stop").performClick()
+
+        composeRule.onNodeWithText("Keep going").performClick()
+
+        composeRule.onNodeWithText("Stop the workout?").assertDoesNotExist()
+        assertEquals(emptyList<WorkoutAction>(), actions)
+    }
+
+    @Test
+    fun theEndClosesTheStopQuestion() {
+        show(workState)
+        composeRule.onNodeWithText("Stop").performClick()
+
+        state = workState.copy(phaseIndex = phases.lastIndex, isFinished = true)
+
+        composeRule.onNodeWithText("Stop the workout?").assertDoesNotExist()
+    }
+
+    @Test
     fun theNextPhaseIsRequested() {
         show(workState)
 

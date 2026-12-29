@@ -56,6 +56,10 @@
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="stop">Stop</string>
+    <!-- Asked before ending a workout early, followed by its two answers. "Keep going" continues the workout. -->
+    <string name="stop_question">Stop the workout?</string>
+    <string name="confirm_stop">Stop workout</string>
+    <string name="keep_going">Keep going</string>
     <!-- Accessibility labels of the skip buttons. A phase is the preparation, an effort or a recovery. -->
     <string name="previous_phase">Previous phase</string>
     <string name="next_phase">Next phase</string>

@@ -25,6 +25,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -74,6 +77,7 @@ fun WorkoutScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var isStopRequested by rememberSaveable { mutableStateOf(false) }
     val container by animateColorAsState(state.colors.container, tween(COLOR_TRANSITION_MILLIS), label = "container")
     val content by animateColorAsState(state.colors.content, tween(COLOR_TRANSITION_MILLIS), label = "content")
 
@@ -85,17 +89,28 @@ fun WorkoutScreen(
                     PhaseStatus(state, now, onAction, Modifier.weight(1f).fillMaxHeight())
                     Column(Modifier.weight(1f), Arrangement.spacedBy(SectionSpacing)) {
                         if (!state.isFinished) WorkoutProgress(state, now)
-                        WorkoutButtons(state, container, onAction, onDismiss)
+                        WorkoutButtons(state, container, onAction, { isStopRequested = true }, onDismiss)
                     }
                 }
             } else {
                 Column(Modifier.fillMaxSize(), Arrangement.spacedBy(SectionSpacing)) {
                     PhaseStatus(state, now, onAction, Modifier.weight(1f).fillMaxWidth())
                     if (!state.isFinished) WorkoutProgress(state, now)
-                    WorkoutButtons(state, container, onAction, onDismiss)
+                    WorkoutButtons(state, container, onAction, { isStopRequested = true }, onDismiss)
                 }
             }
         }
+    }
+
+    // The workout goes on behind the question, and its end makes the question pointless.
+    if (isStopRequested && !state.isFinished) {
+        StopDialog(
+            onConfirm = {
+                isStopRequested = false
+                onAction(WorkoutAction.STOP)
+            },
+            onDismiss = { isStopRequested = false },
+        )
     }
 }
 
@@ -182,6 +197,7 @@ private fun WorkoutButtons(
     state: WorkoutState,
     background: Color,
     onAction: (WorkoutAction) -> Unit,
+    onStopClick: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val content = LocalContentColor.current
@@ -200,7 +216,7 @@ private fun WorkoutButtons(
                 label = R.string.stop,
                 containerColor = content.copy(alpha = SECONDARY_BUTTON_ALPHA),
                 contentColor = content,
-                onClick = { onAction(WorkoutAction.STOP) },
+                onClick = onStopClick,
                 modifier = Modifier.weight(1f),
             )
         }

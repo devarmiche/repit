@@ -41,7 +41,7 @@ class MainActivityTest {
 
     @After
     fun stopWorkout() {
-        if (WorkoutService.state.value != null) composeRule.onNodeWithText("Stop").performClick()
+        if (WorkoutService.state.value != null) confirmStop()
         composeRule.waitUntil(TIMEOUT_MILLIS) { WorkoutService.state.value == null }
     }
 
@@ -54,6 +54,11 @@ class MainActivityTest {
     private fun startWorkout() {
         composeRule.onNodeWithText("Start").performClick()
         waitForText("Get ready")
+    }
+
+    private fun confirmStop() {
+        composeRule.onNodeWithText("Stop").performClick()
+        composeRule.onNodeWithText("Stop workout").performClick()
     }
 
     private fun hasClickLabel(label: String) =
@@ -85,7 +90,7 @@ class MainActivityTest {
     fun stopLeadsBackToTheSetup() {
         startWorkout()
 
-        composeRule.onNodeWithText("Stop").performClick()
+        confirmStop()
 
         waitForText("Start")
     }

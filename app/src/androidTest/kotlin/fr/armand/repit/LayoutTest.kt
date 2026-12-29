@@ -119,6 +119,13 @@ class LayoutTest {
     }
 
     @Test
+    fun stopQuestionShowsItsWholeTexts() {
+        show(Portrait) { StopDialog(onConfirm = {}, onDismiss = {}) }
+
+        assertNoTextIsCut()
+    }
+
+    @Test
     fun workoutButtonsAreVisibleInLandscape() {
         showWorkout(Landscape)
 

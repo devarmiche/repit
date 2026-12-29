@@ -145,6 +145,7 @@ Couleurs fixes :
 * Le temps occupe la largeur disponible, environ 230 sp pour deux chiffres. La taille s'adapte à `1:30`.
 * En dessous : barre des phases et temps total restant.
 * En bas : deux boutons de 96 dp de haut. « Pause » ou « Resume » (large) et « Stop ».
+* « Stop » demande une confirmation. La séance continue pendant la question. Dans la notification, « Stop » arrête sans confirmation.
 * L'écran reste allumé tant que cette vue est visible.
 * À la fin : « Done », puis retour au réglage par un bouton.
 
@@ -206,7 +207,7 @@ Tests d'interface :
 * Boutons plus et moins, limites et saisie au clavier.
 * Total mis à jour après chaque réglage.
 * « Start » ouvre la séance avec les bonnes valeurs.
-* « Pause » devient « Resume ». « Stop » ramène au réglage.
+* « Pause » devient « Resume ». « Stop », une fois confirmé, ramène au réglage.
 * Rotation pendant une séance : l'état est conservé.
 * Chaque bouton à icône a un libellé d'accessibilité.
 * Rechercher les éléments par texte de ressource ou libellé. `testTag` en dernier recours.
