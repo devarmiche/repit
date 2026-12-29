@@ -35,7 +35,7 @@ private const val WAKE_LOCK_MARGIN_MILLIS = 60_000L
 // The system animates the countdown: only the progress bar needs these updates.
 private const val NOTIFICATION_REFRESH_MILLIS = 5_000L
 
-enum class WorkoutAction { START, PAUSE, RESUME, STOP }
+enum class WorkoutAction { START, PAUSE, RESUME, PREVIOUS_PHASE, NEXT_PHASE, STOP }
 
 class WorkoutService : Service() {
     private val scope = MainScope()
@@ -64,6 +64,8 @@ class WorkoutService : Service() {
             WorkoutAction.START -> engine.start(intent.toWorkoutSettings())
             WorkoutAction.PAUSE -> engine.pause()
             WorkoutAction.RESUME -> engine.resume()
+            WorkoutAction.PREVIOUS_PHASE -> engine.skipPhases(-1)
+            WorkoutAction.NEXT_PHASE -> engine.skipPhases(1)
             WorkoutAction.STOP -> engine.stop()
         }
         publishState()

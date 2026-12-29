@@ -3,6 +3,7 @@
 Repit is an Android interval timer. It alternates work and rest for a chosen number of rounds, and does nothing else.
 
 - Three settings: work, rest, rounds. The last ones are remembered.
+- Skip to the previous or next phase during a workout.
 - Exact with the screen off, with sounds and vibrations at each phase change.
 - Readable from two metres away.
 - Live Update in the status bar and on the lock screen from Android 16 QPR1.

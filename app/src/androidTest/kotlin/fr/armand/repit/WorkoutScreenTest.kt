@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -94,6 +95,38 @@ class WorkoutScreenTest {
         composeRule.onNodeWithText("Resume").performClick()
 
         assertEquals(listOf(WorkoutAction.RESUME), actions)
+    }
+
+    @Test
+    fun theNextPhaseIsRequested() {
+        show(workState)
+
+        composeRule.onNodeWithContentDescription("Next phase").performClick()
+
+        assertEquals(listOf(WorkoutAction.NEXT_PHASE), actions)
+    }
+
+    @Test
+    fun thePreviousPhaseIsRequested() {
+        show(workState)
+
+        composeRule.onNodeWithContentDescription("Previous phase").performClick()
+
+        assertEquals(listOf(WorkoutAction.PREVIOUS_PHASE), actions)
+    }
+
+    @Test
+    fun thePreparationHasNoPreviousPhase() {
+        show(workState.copy(phaseIndex = 0))
+
+        composeRule.onNodeWithContentDescription("Previous phase").assertIsNotEnabled()
+    }
+
+    @Test
+    fun theLastWorkHasNoNextPhase() {
+        show(workState.copy(phaseIndex = phases.lastIndex))
+
+        composeRule.onNodeWithContentDescription("Next phase").assertIsNotEnabled()
     }
 
     @Test

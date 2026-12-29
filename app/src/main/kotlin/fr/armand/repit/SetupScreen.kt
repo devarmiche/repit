@@ -18,15 +18,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -41,8 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -57,7 +53,6 @@ private const val REPEAT_INITIAL_DELAY_MILLIS = 500L
 private const val REPEAT_FIRST_INTERVAL_MILLIS = 200L
 private const val REPEAT_SHORTEST_INTERVAL_MILLIS = 40L
 private const val REPEAT_INTERVAL_FACTOR = 0.9
-private const val STEP_BUTTON_CONTAINER_ALPHA = 0.12f
 private const val BLOCK_COUNT = 3
 
 private val BlockSpacing = 12.dp
@@ -198,7 +193,7 @@ private fun SettingBlock(
             icon = R.drawable.ic_remove,
             label = setting.labels.decrease,
             enabled = value > setting.range.first,
-            colors = setting.colors,
+            contentColor = setting.colors.content,
             onStep = { onValueChange(value - setting.step) },
         )
     }
@@ -207,7 +202,7 @@ private fun SettingBlock(
             icon = R.drawable.ic_add,
             label = setting.labels.increase,
             enabled = value < setting.range.last,
-            colors = setting.colors,
+            contentColor = setting.colors.content,
             onStep = { onValueChange(value + setting.step) },
         )
     }
@@ -268,7 +263,7 @@ private fun StepButton(
     @DrawableRes icon: Int,
     @StringRes label: Int,
     enabled: Boolean,
-    colors: BlockColors,
+    contentColor: Color,
     onStep: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -290,25 +285,18 @@ private fun StepButton(
         }
     }
 
-    FilledIconButton(
+    RoundIconButton(
+        icon = icon,
+        label = label,
+        enabled = enabled,
+        contentColor = contentColor,
         onClick = {
             // Releasing a long press also triggers a click, which must not add a step.
             if (!hasRepeated) onStep()
             hasRepeated = false
         },
-        modifier = Modifier.size(60.dp),
-        enabled = enabled,
-        colors =
-            IconButtonDefaults.filledIconButtonColors(
-                containerColor = colors.content.copy(alpha = STEP_BUTTON_CONTAINER_ALPHA),
-                contentColor = colors.content,
-                disabledContainerColor = colors.content.copy(alpha = STEP_BUTTON_CONTAINER_ALPHA / 2),
-                disabledContentColor = colors.content.copy(alpha = 0.38f),
-            ),
         interactionSource = interactionSource,
-    ) {
-        Icon(painterResource(icon), contentDescription = stringResource(label))
-    }
+    )
 }
 
 @Preview

@@ -27,6 +27,7 @@ data class WorkoutState(
     val isFinished: Boolean = false,
 ) {
     val currentPhase: Phase get() = phases[phaseIndex]
+    val previousPhase: Phase? get() = phases.getOrNull(phaseIndex - 1)
     val nextPhase: Phase? get() = phases.getOrNull(phaseIndex + 1)
     val isPaused: Boolean get() = pausedAt != null
     val isRunning: Boolean get() = !isPaused && !isFinished

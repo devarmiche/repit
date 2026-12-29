@@ -84,6 +84,21 @@ class WorkoutServiceTest {
     }
 
     @Test
+    fun `a skipped phase leads to the following one on its own`() {
+        workout.start(WorkoutSettings(workSeconds = 20, restSeconds = 10, rounds = 2))
+        workout.send(WorkoutAction.NEXT_PHASE)
+        workout.send(WorkoutAction.NEXT_PHASE)
+        workout.send(WorkoutAction.PREVIOUS_PHASE)
+
+        workout.letTimePass(seconds = 21)
+
+        assertEquals(
+            Phase(PhaseType.REST, round = 1, durationMillis = 10_000),
+            WorkoutService.state.value?.currentPhase,
+        )
+    }
+
+    @Test
     fun `the wake lock is held while running`() {
         workout.start()
 

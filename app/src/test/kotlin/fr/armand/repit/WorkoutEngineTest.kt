@@ -358,6 +358,132 @@ class WorkoutEngineTest {
     }
 
     @Test
+    fun `skipping forward opens the next phase with its whole duration`() {
+        start(workSeconds = 20, restSeconds = 10)
+        wakeUpAt(PREPARATION_MILLIS + 7_000)
+
+        engine.skipPhases(1)
+
+        assertEquals(Phase(PhaseType.REST, round = 1, durationMillis = 10_000), state.currentPhase)
+        assertEquals(10_000, state.phaseRemainingMillis(clock.now))
+    }
+
+    @Test
+    fun `skipping back opens the previous phase with its whole duration`() {
+        start(workSeconds = 20, restSeconds = 10)
+        wakeUpAt(PREPARATION_MILLIS + 27_000)
+
+        engine.skipPhases(-1)
+
+        assertEquals(Phase(PhaseType.WORK, round = 1, durationMillis = 20_000), state.currentPhase)
+        assertEquals(20_000, state.phaseRemainingMillis(clock.now))
+    }
+
+    @Test
+    fun `the phases after a skip follow each other from the time of the skip`() {
+        start(workSeconds = 20, restSeconds = 10, rounds = 2)
+        wakeUpAt(PREPARATION_MILLIS + 7_000)
+        engine.skipPhases(1)
+        val skipTime = clock.now
+
+        wakeUpOnTimeUntilTheEnd()
+
+        assertEquals(30_000, clock.now - skipTime)
+    }
+
+    @Test
+    fun `skipping plays the phase change signal once`() {
+        start()
+
+        engine.skipPhases(1)
+
+        assertEquals(listOf(Signal.PHASE_CHANGE), signalPlayer.playedSignals)
+    }
+
+    @Test
+    fun `a skipped phase plays its whole countdown`() {
+        start(workSeconds = 20, restSeconds = 10)
+        wakeUpAt(PREPARATION_MILLIS + 18_500)
+        engine.skipPhases(1)
+        signalPlayer.playedSignals.clear()
+
+        repeat(3) {
+            clock.now = state.nextEventTime
+            engine.advance()
+        }
+
+        assertEquals(List(3) { Signal.COUNTDOWN }, signalPlayer.playedSignals)
+    }
+
+    @Test
+    fun `skipping right after an unnoticed deadline starts from the displayed phase`() {
+        start()
+        clock.now += PREPARATION_MILLIS + 10
+
+        engine.skipPhases(1)
+
+        assertEquals(PhaseType.WORK, state.currentPhase.type)
+    }
+
+    @Test
+    fun `skipping during a pause stays paused and silent`() {
+        start()
+        engine.pause()
+        clock.now += 60_000
+
+        engine.skipPhases(1)
+
+        assertTrue(state.isPaused)
+        assertEquals(emptyList<Signal>(), signalPlayer.playedSignals)
+    }
+
+    @Test
+    fun `resuming after a skip during a pause plays the whole phase`() {
+        start(workSeconds = 20)
+        engine.pause()
+        clock.now += 60_000
+        engine.skipPhases(1)
+        clock.now += 60_000
+
+        engine.resume()
+
+        assertEquals(PhaseType.WORK, state.currentPhase.type)
+        assertEquals(20_000, state.phaseRemainingMillis(clock.now))
+    }
+
+    @Test
+    fun `skipping back from the preparation has no effect`() {
+        start()
+        val stateBefore = state
+
+        engine.skipPhases(-1)
+
+        assertEquals(stateBefore, state)
+    }
+
+    @Test
+    fun `skipping forward from the last phase has no effect`() {
+        start(rounds = 1)
+        wakeUpAt(PREPARATION_MILLIS)
+        val stateBefore = state
+
+        engine.skipPhases(1)
+
+        assertEquals(stateBefore, state)
+    }
+
+    @Test
+    fun `skipping after the end has no effect`() {
+        start(rounds = 2)
+        wakeUpAt(600_000)
+        val stateBefore = state
+
+        engine.skipPhases(-1)
+
+        assertEquals(stateBefore, state)
+    }
+
+    @Test
     fun `stopping ends the workout`() {
         start()
 
@@ -390,6 +516,8 @@ class WorkoutEngineTest {
     fun `actions without a workout have no effect`() {
         engine.pause()
         engine.resume()
+        engine.skipPhases(-1)
+        engine.skipPhases(1)
         engine.stop()
         engine.advance()
 

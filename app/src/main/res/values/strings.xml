@@ -56,6 +56,9 @@
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
     <string name="stop">Stop</string>
+    <!-- Accessibility labels of the skip buttons. A phase is the preparation, an effort or a recovery. -->
+    <string name="previous_phase">Previous phase</string>
+    <string name="next_phase">Next phase</string>
     <!-- Button shown at the end: returns to the first screen, where the workout is set up. -->
     <string name="back_to_setup">Back to setup</string>
 

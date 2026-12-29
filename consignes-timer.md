@@ -60,7 +60,9 @@
 * Le temps restant se calcule depuis l'échéance. Ne jamais décrémenter un compteur.
 * L'échéance suivante part de l'échéance précédente. Aucune dérive cumulée.
 * Après un réveil tardif, rattraper les phases expirées. Ne jouer que le dernier signal.
-* Actions : démarrer, pause, reprendre, arrêter.
+* Actions : démarrer, pause, reprendre, phase précédente, phase suivante, arrêter.
+* Un changement de phase manuel ouvre la phase voisine avec sa durée entière. Il joue le signal de changement. En pause, il reste en pause et silencieux.
+* Sans effet avant la préparation et après le dernier effort.
 * Affichage arrondi à la seconde supérieure.
 
 ## Service
@@ -139,6 +141,7 @@ Couleurs fixes :
 
 * Le fond entier prend la couleur de la phase. Transition de 300 ms.
 * Au centre : nom de la phase (« Get ready », « Work », « Rest »), temps restant, « 3 of 8 ».
+* De part et d'autre de « 3 of 8 » : deux boutons à icône de 60 dp, phase précédente et phase suivante. Désactivés s'il n'y a pas de phase voisine.
 * Le temps occupe la largeur disponible, environ 230 sp pour deux chiffres. La taille s'adapte à `1:30`.
 * En dessous : barre des phases et temps total restant.
 * En bas : deux boutons de 96 dp de haut. « Pause » ou « Resume » (large) et « Stop ».
@@ -184,6 +187,7 @@ Tests unitaires du moteur :
 * Réveils irréguliers sur 99 répétitions : aucune dérive.
 * Réveil tardif qui saute plusieurs phases : phase correcte, un seul signal.
 * Réveil après la fin prévue : séance terminée.
+* Phase précédente et suivante : durée entière, signal unique, pause conservée, aucun effet aux extrémités.
 * Actions répétées ou hors contexte : pause en pause, reprise en marche, arrêt après la fin. Aucun effet.
 
 Tests Robolectric :
@@ -294,7 +298,7 @@ Sans appareil disponible, lister les vérifications restantes. Ne pas les décla
 ## Hors périmètre
 
 * Traductions.
-* Séances enregistrées, modèles, EMOM, effort sans durée, passage de phase, ajout de temps.
+* Séances enregistrées, modèles, EMOM, effort sans durée, ajout de temps.
 * Voix, widget, tuile, historique, statistiques, Wear OS, Health Connect.
 
 ## Conduite

@@ -36,6 +36,25 @@ class WorkoutEngine(
             }
     }
 
+    /**
+     * Opens the phase [offset] places away, backwards if negative, with its whole duration.
+     * It counts from the last known phase, which is the one the user sees, even if its deadline has just expired.
+     */
+    fun skipPhases(offset: Int) {
+        val now = clock.elapsedRealtime()
+        val currentState = state?.takeIf { !it.isFinished } ?: return
+        val targetIndex = currentState.phaseIndex + offset
+        val targetPhase = currentState.phases.getOrNull(targetIndex) ?: return
+        state =
+            currentState.copy(
+                phaseDeadline = now + targetPhase.durationMillis,
+                phaseIndex = targetIndex,
+                countdownBeepsLeft = targetPhase.countdownBeeps,
+                pausedAt = currentState.pausedAt?.let { now },
+            )
+        if (currentState.isRunning) signalPlayer.play(Signal.PHASE_CHANGE)
+    }
+
     fun stop() {
         state = state?.takeIf { it.isFinished }
     }

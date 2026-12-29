@@ -82,7 +82,7 @@ fun WorkoutScreen(
         BoxWithConstraints(Modifier.safeDrawingPadding().padding(ScreenPadding)) {
             if (maxWidth > maxHeight) {
                 Row(Modifier.fillMaxSize(), Arrangement.spacedBy(ScreenPadding), Alignment.CenterVertically) {
-                    PhaseStatus(state, now, Modifier.weight(1f).fillMaxHeight())
+                    PhaseStatus(state, now, onAction, Modifier.weight(1f).fillMaxHeight())
                     Column(Modifier.weight(1f), Arrangement.spacedBy(SectionSpacing)) {
                         if (!state.isFinished) WorkoutProgress(state, now)
                         WorkoutButtons(state, container, onAction, onDismiss)
@@ -90,7 +90,7 @@ fun WorkoutScreen(
                 }
             } else {
                 Column(Modifier.fillMaxSize(), Arrangement.spacedBy(SectionSpacing)) {
-                    PhaseStatus(state, now, Modifier.weight(1f).fillMaxWidth())
+                    PhaseStatus(state, now, onAction, Modifier.weight(1f).fillMaxWidth())
                     if (!state.isFinished) WorkoutProgress(state, now)
                     WorkoutButtons(state, container, onAction, onDismiss)
                 }
@@ -103,6 +103,7 @@ fun WorkoutScreen(
 private fun PhaseStatus(
     state: WorkoutState,
     now: Long,
+    onAction: (WorkoutAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val resources = LocalResources.current
@@ -133,10 +134,27 @@ private fun PhaseStatus(
                 modifier = Modifier.weight(1f, fill = false),
                 fontWeight = FontWeight.Bold,
             )
-            SingleLineText(
-                text = stringResource(R.string.round_of, state.currentPhase.round, state.rounds),
-                maxFontSize = 48.sp,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RoundIconButton(
+                    icon = R.drawable.ic_skip_previous,
+                    label = R.string.previous_phase,
+                    enabled = state.previousPhase != null,
+                    contentColor = LocalContentColor.current,
+                    onClick = { onAction(WorkoutAction.PREVIOUS_PHASE) },
+                )
+                SingleLineText(
+                    text = stringResource(R.string.round_of, state.currentPhase.round, state.rounds),
+                    maxFontSize = 48.sp,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                )
+                RoundIconButton(
+                    icon = R.drawable.ic_skip_next,
+                    label = R.string.next_phase,
+                    enabled = state.nextPhase != null,
+                    contentColor = LocalContentColor.current,
+                    onClick = { onAction(WorkoutAction.NEXT_PHASE) },
+                )
+            }
         }
     }
 }

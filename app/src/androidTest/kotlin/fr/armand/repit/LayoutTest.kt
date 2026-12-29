@@ -123,7 +123,7 @@ class LayoutTest {
         showWorkout(Landscape)
 
         val buttons = composeRule.onAllNodes(hasClickAction())
-        repeat(2) { buttons[it].assertIsDisplayed() }
+        repeat(4) { buttons[it].assertIsDisplayed() }
     }
 
     @Test
