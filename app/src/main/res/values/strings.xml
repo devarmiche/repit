@@ -39,4 +39,26 @@
     <!-- Buttons of the entry dialog. -->
     <string name="confirm">OK</string>
     <string name="cancel">Cancel</string>
+
+    <!-- Shown during the five seconds before the first effort. -->
+    <string name="get_ready">Get ready</string>
+    <!-- Shown when the whole workout is over. -->
+    <string name="done">Done</string>
+    <!-- Current round and number of rounds, such as "3 of 8". -->
+    <string name="round_of">%1$d of %2$d</string>
+    <!-- Notification title and TalkBack announcement: effort phase, current round, number of rounds. -->
+    <string name="work_title">Work %1$d of %2$d</string>
+    <!-- Notification title and TalkBack announcement: recovery phase, current round, number of rounds. -->
+    <string name="rest_title">Rest %1$d of %2$d</string>
+    <!-- %1$s is the time before the end of the workout, such as "3:50". -->
+    <string name="time_left">%1$s left</string>
+    <!-- Buttons of a workout. "Resume" continues after a pause. -->
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="stop">Stop</string>
+    <!-- Button shown at the end: returns to the first screen, where the workout is set up. -->
+    <string name="back_to_setup">Back to setup</string>
+
+    <!-- Name of the notification channel in the system settings. -->
+    <string name="notification_channel">Current workout</string>
 </resources>

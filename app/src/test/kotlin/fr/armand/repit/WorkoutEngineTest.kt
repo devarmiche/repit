@@ -396,4 +396,33 @@ class WorkoutEngineTest {
         assertNull(engine.state)
         assertEquals(emptyList<Signal>(), signalPlayer.playedSignals)
     }
+
+    @Test
+    fun `a bar of up to 20 phases has one segment per phase`() {
+        start(workSeconds = 20, restSeconds = 10, rounds = 10)
+
+        assertEquals(state.phases, state.segments)
+    }
+
+    @Test
+    fun `a bar of more than 20 phases has one segment per round`() {
+        start(workSeconds = 20, restSeconds = 10, rounds = 11)
+
+        val expectedSegments =
+            listOf(Phase(PhaseType.PREPARATION, round = 1, durationMillis = 5_000)) +
+                (1..10).map { Phase(PhaseType.WORK, it, durationMillis = 30_000) } +
+                Phase(PhaseType.WORK, round = 11, durationMillis = 20_000)
+        assertEquals(expectedSegments, state.segments)
+    }
+
+    @Test
+    fun `the elapsed time includes the preparation and excludes pauses`() {
+        start(workSeconds = 20, restSeconds = 10, rounds = 2)
+        wakeUpAt(27_000)
+        engine.pause()
+
+        clock.now += 60_000
+
+        assertEquals(27_000, state.elapsedMillis(clock.now))
+    }
 }

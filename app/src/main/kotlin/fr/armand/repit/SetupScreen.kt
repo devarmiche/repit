@@ -104,6 +104,7 @@ fun SetupScreen(
 ) {
     var editedSetting by rememberSaveable { mutableStateOf<Setting?>(null) }
 
+    SystemBarIcons(background = MaterialTheme.colorScheme.background)
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(Modifier.safeDrawingPadding().padding(ScreenPadding)) {
             val isWide = maxWidth > maxHeight
