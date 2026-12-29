@@ -15,9 +15,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowPowerManager
 
+// The oldest supported version takes other branches for vibrations and service types.
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [26, 37])
 class WorkoutServiceTest {
     private val application = RuntimeEnvironment.getApplication()
 
