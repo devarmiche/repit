@@ -28,7 +28,12 @@ You can also follow and control the workout from the notification and the lock s
 
 ## Install
 
-Repit needs Android 8.0 or later. There is no download yet: for now, you have to build it yourself, as explained below.
+Repit needs Android 8.0 or later.
+
+1. On your phone, download the APK file from the [latest release](https://github.com/devarmiche/repit/releases/latest).
+2. Open it, and allow your browser to install applications if Android asks.
+
+Updates are not automatic: install the APK of a newer release over the old one, and your settings are kept.
 
 ## For developers
 
