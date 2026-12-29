@@ -86,9 +86,9 @@ private val Setting.labels: SettingLabels
 private val Setting.colors: BlockColors
     @Composable get() =
         when (this) {
-            Setting.WORK -> WorkColors
-            Setting.REST -> RestColors
-            Setting.ROUNDS -> BlockColors(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface)
+            Setting.WORK -> MaterialTheme.colorScheme.workColors
+            Setting.REST -> MaterialTheme.colorScheme.restColors
+            Setting.ROUNDS -> MaterialTheme.colorScheme.neutralColors
         }
 
 @Composable

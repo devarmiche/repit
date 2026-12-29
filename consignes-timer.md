@@ -118,17 +118,18 @@ Mise à jour :
 * Police : Roboto Flex embarquée. Chiffres tabulaires pour tous les temps.
 * Affichage edge-to-edge, avec respect des marges système.
 
-Couleurs fixes :
+Couleurs : celles de Material You, tirées du fond d'écran. Pas de palette fixe. Avant Android 12, les couleurs Material 3 par défaut.
 
-* Effort : fond `#C9F26B`, texte `#182000`.
-* Repos : fond `#12304A`, texte `#D5E8FF`.
-* Neutre et préparation : fond `#ECEFE3`, texte `#1A1C16`.
-* Fond de l'application : `#F8FAF1`. Texte secondaire : `#45483C`.
-* Thème sombre : fond `#12140D`, neutre `#1E211A`, texte `#E3E4D8`. Effort et repos ne changent pas.
+* Effort : `primary` et `onPrimary`.
+* Repos : `secondaryContainer` et `onSecondaryContainer`.
+* Neutre et préparation : `surfaceContainerHigh` et `onSurface`.
+* Fond de l'application : `background`. Texte secondaire : `onSurfaceVariant`.
+* Thèmes clair et sombre selon le système.
+* Seule l'icône de l'application garde une couleur propre. Elle suit le fond d'écran si les icônes thématisées sont activées.
 
 Écran Réglage (accueil) :
 
-* Trois blocs empilés, coins de 32 dp : « Work » (vert clair), « Rest » (bleu nuit), « Rounds » (neutre).
+* Trois blocs empilés, coins de 32 dp : « Work » (effort), « Rest » (repos), « Rounds » (neutre).
 * Dans chaque bloc : le libellé, une grande valeur, deux boutons de 60 dp, moins et plus.
 * Pas de 5 s pour les durées, de 1 pour les répétitions. Répétition accélérée par appui long.
 * Un appui sur la valeur permet de la saisir au clavier.

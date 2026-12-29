@@ -57,15 +57,15 @@ private val WorkoutState.colors: BlockColors
     @Composable get() =
         when {
             isFinished || currentPhase.type == PhaseType.PREPARATION -> {
-                BlockColors(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface)
+                MaterialTheme.colorScheme.neutralColors
             }
 
             currentPhase.type == PhaseType.WORK -> {
-                WorkColors
+                MaterialTheme.colorScheme.workColors
             }
 
             else -> {
-                RestColors
+                MaterialTheme.colorScheme.restColors
             }
         }
 

@@ -2,16 +2,22 @@
 
 package fr.armand.repit
 
+import android.content.Context
+import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -21,31 +27,16 @@ import androidx.core.view.WindowCompat
 
 private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
 
-private val LightColorScheme =
-    lightColorScheme(
-        primary = Color(0xFF1A1C16),
-        onPrimary = Color(0xFFF8FAF1),
-        background = Color(0xFFF8FAF1),
-        onBackground = Color(0xFF1A1C16),
-        surface = Color(0xFFECEFE3),
-        onSurface = Color(0xFF1A1C16),
-        surfaceContainerHigh = Color(0xFFECEFE3),
-        onSurfaceVariant = Color(0xFF45483C),
-        outline = Color(0xFF45483C),
-    )
-
-private val DarkColorScheme =
-    darkColorScheme(
-        primary = Color(0xFFE3E4D8),
-        onPrimary = Color(0xFF12140D),
-        background = Color(0xFF12140D),
-        onBackground = Color(0xFFE3E4D8),
-        surface = Color(0xFF1E211A),
-        onSurface = Color(0xFFE3E4D8),
-        surfaceContainerHigh = Color(0xFF1E211A),
-        onSurfaceVariant = Color(0xFFC6C8B9),
-        outline = Color(0xFFC6C8B9),
-    )
+/** The colours of the wallpaper, which exist from Android 12, or else the default ones of Material. */
+fun repitColorScheme(
+    context: Context,
+    isDark: Boolean,
+): ColorScheme =
+    when {
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> if (isDark) darkColorScheme() else lightColorScheme()
+        isDark -> dynamicDarkColorScheme(context)
+        else -> dynamicLightColorScheme(context)
+    }
 
 // Roboto Flex digits all share one advance width by default, so times need no "tnum" feature.
 private val RobotoFlex =
@@ -97,7 +88,7 @@ fun SystemBarIcons(background: Color) {
 @Composable
 fun RepitTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) DarkColorScheme else LightColorScheme,
+        colorScheme = repitColorScheme(LocalContext.current, isSystemInDarkTheme()),
         typography = RepitTypography,
         content = content,
     )

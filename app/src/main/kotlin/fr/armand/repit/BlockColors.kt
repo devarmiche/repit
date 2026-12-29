@@ -2,6 +2,7 @@
 
 package fr.armand.repit
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
@@ -11,5 +12,7 @@ data class BlockColors(
     val content: Color,
 )
 
-val WorkColors = BlockColors(container = Color(0xFFC9F26B), content = Color(0xFF182000))
-val RestColors = BlockColors(container = Color(0xFF12304A), content = Color(0xFFD5E8FF))
+// A strong and a soft colour stay easy to tell apart from two metres, even with a grey wallpaper.
+val ColorScheme.workColors get() = BlockColors(container = primary, content = onPrimary)
+val ColorScheme.restColors get() = BlockColors(container = secondaryContainer, content = onSecondaryContainer)
+val ColorScheme.neutralColors get() = BlockColors(container = surfaceContainerHigh, content = onSurface)

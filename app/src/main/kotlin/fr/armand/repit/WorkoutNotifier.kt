@@ -6,7 +6,10 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration.UI_MODE_NIGHT_MASK
+import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.annotation.StringRes
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -83,14 +86,17 @@ class WorkoutNotifier(
     private fun progressStyle(
         state: WorkoutState,
         now: Long,
-    ): ProgressStyle =
-        ProgressStyle()
-            .setProgressSegments(state.segments(MAX_PHASE_SEGMENTS).map { it.toProgressSegment() })
+    ): ProgressStyle {
+        val isDark = context.resources.configuration.uiMode and UI_MODE_NIGHT_MASK == UI_MODE_NIGHT_YES
+        val colorScheme = repitColorScheme(context, isDark)
+        return ProgressStyle()
+            .setProgressSegments(state.segments(MAX_PHASE_SEGMENTS).map { it.toProgressSegment(colorScheme) })
             .setProgress((state.elapsedMillis(now) / MILLIS_PER_SECOND).toInt())
+    }
 
-    private fun Phase.toProgressSegment(): ProgressStyle.Segment =
+    private fun Phase.toProgressSegment(colorScheme: ColorScheme): ProgressStyle.Segment =
         ProgressStyle.Segment((durationMillis / MILLIS_PER_SECOND).toInt()).setColor(
-            (if (type == PhaseType.REST) RestColors else WorkColors).container.toArgb(),
+            (if (type == PhaseType.REST) colorScheme.restColors else colorScheme.workColors).container.toArgb(),
         )
 
     private fun NotificationCompat.Builder.addAction(

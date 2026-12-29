@@ -17,6 +17,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 private const val WALL_CLOCK_MILLIS = 1_800_000_000_000
 
@@ -132,13 +133,23 @@ class WorkoutNotificationTest {
     fun `the segments follow the duration and the type of the phases`() {
         workout.start(WorkoutSettings(workSeconds = 20, restSeconds = 10, rounds = 2))
 
+        val colorScheme = repitColorScheme(RuntimeEnvironment.getApplication(), isDark = false)
         val expectedSegments =
             listOf(
-                20 to WorkColors.container.toArgb(),
-                10 to RestColors.container.toArgb(),
-                20 to WorkColors.container.toArgb(),
+                20 to colorScheme.workColors.container.toArgb(),
+                10 to colorScheme.restColors.container.toArgb(),
+                20 to colorScheme.workColors.container.toArgb(),
             )
         assertEquals(expectedSegments, progressStyle.progressSegments.map { it.length to it.color })
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    fun `the segments follow the dark theme`() {
+        workout.start()
+
+        val colorScheme = repitColorScheme(RuntimeEnvironment.getApplication(), isDark = true)
+        assertEquals(colorScheme.workColors.container.toArgb(), progressStyle.progressSegments.first().color)
     }
 
     @Test
